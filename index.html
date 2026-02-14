@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentino 2026 💌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-primary: #d4526e;
+            --rose-light: #ffd8de;
+            --rose-dark: #8b2e3f;
+            --gold: #d4af37;
+            --cream: #fff5f5;
+            --text-dark: #3d2024;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #ffd8de 0%, #ffe5e9 50%, #fff5f5 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative hearts floating in background */
+        body::before,
+        body::after {
+            content: '❤️';
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.15;
+            animation: float 20s infinite;
+        }
+
+        body::before {
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        body::after {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(-60px) rotate(-5deg); }
+            75% { transform: translateY(-30px) rotate(3deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--rose-primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(212, 82, 110, 0.2);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: var(--rose-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Envelope Container */
+        .envelope-container {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: all 0.6s ease;
+        }
+
+        /* Envelope back */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cream) 0%, #ffe8ec 100%);
+            border: 3px solid var(--gold);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(212, 82, 110, 0.3);
+        }
+
+        /* Envelope flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, var(--rose-light) 0%, #ffb8c8 100%);
+            border: 3px solid var(--gold);
+            border-bottom: none;
+            transform-origin: top center;
+            transition: transform 0.8s ease;
+            z-index: 2;
+            clip-path: polygon(0 0, 50% 70%, 100% 0);
+            box-shadow: 0 5px 15px rgba(212, 82, 110, 0.2);
+        }
+
+        .envelope-flap::after {
+            content: '💌';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* Letter inside */
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 140px;
+            background: white;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s ease;
+        }
+
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, var(--rose-primary) 40%, transparent 40%);
+            background-size: 10px 10px;
+            opacity: 0.3;
+        }
+
+        /* Open state */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-container.open .letter {
+            transform: translate(-50%, -150%);
+            height: 200px;
+        }
+
+        /* Instruction text */
+        .instruction {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--rose-dark);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+            letter-spacing: 1px;
+        }
+
+        .instruction.hidden {
+            display: none;
+        }
+
+        /* Messages Container */
+        .messages-container {
+            display: none;
+            min-height: 150px;
+            margin-top: 2rem;
+        }
+
+        .messages-container.active {
+            display: block;
+        }
+
+        .message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-weight: 300;
+            color: var(--text-dark);
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 1s ease-out forwards;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            border-left: 4px solid var(--rose-primary);
+            box-shadow: 0 5px 20px rgba(212, 82, 110, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .message:nth-child(1) { animation-delay: 0.3s; }
+        .message:nth-child(2) { animation-delay: 1.5s; }
+        .message:nth-child(3) { animation-delay: 2.7s; }
+        .message:nth-child(4) { animation-delay: 3.9s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Heart decoration on messages */
+        .message::before {
+            content: '♥';
+            display: inline-block;
+            margin-right: 0.5rem;
+            color: var(--rose-primary);
+            font-size: 1.2em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .envelope-container {
+                width: 240px;
+                height: 170px;
+            }
+
+            .title {
+                margin-bottom: 0.5rem;
+            }
+
+            .subtitle {
+                margin-bottom: 2rem;
+            }
+
+            .message {
+                padding: 1rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Additional floating hearts */
+        .heart-float {
+            position: absolute;
+            font-size: 15px;
+            opacity: 0;
+            animation: floatUp 4s ease-in infinite;
+        }
+
+        .heart-float:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .heart-float:nth-child(2) { left: 40%; animation-delay: 1s; }
+        .heart-float:nth-child(3) { left: 60%; animation-delay: 2s; }
+        .heart-float:nth-child(4) { left: 80%; animation-delay: 3s; }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -20px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(50px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-float">💗</div>
+    <div class="heart-float">💕</div>
+    <div class="heart-float">💖</div>
+    <div class="heart-float">💝</div>
+
+    <div class="container">
+        <h1 class="title">Amore Mio</h1>
+        <p class="subtitle">San Valentino 2026</p>
+
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter"></div>
+                <div class="envelope-flap"></div>
+            </div>
+        </div>
+
+        <p class="instruction" id="instruction">✨ Clicca sulla bustina ✨</p>
+
+        <div class="messages-container" id="messages">
+            <div class="message">Un giorno una fata è entrata nel mio cuore, d'allora vivo una fiaba</div>
+            <div class="message">Buon San Valentino amore mio</div>
+            <div class="message">Sei la cosa più bella del mondo</div>
+            <div class="message">Grazie di esistere</div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const instruction = document.getElementById('instruction');
+        const messages = document.getElementById('messages');
+        let isOpen = false;
+
+        envelope.addEventListener('click', function() {
+            if (!isOpen) {
+                envelope.classList.add('open');
+                instruction.classList.add('hidden');
+                
+                // Wait for envelope animation to complete, then show messages
+                setTimeout(() => {
+                    messages.classList.add('active');
+                }, 800);
+                
+                isOpen = true;
+            }
+        });
+
+        // Add gentle hover effect sound (visual feedback)
+        envelope.addEventListener('mouseenter', function() {
+            if (!isOpen) {
+                envelope.style.transform = 'scale(1.08) rotate(2deg)';
+            }
+        });
+
+        envelope.addEventListener('mouseleave', function() {
+            if (!isOpen) {
+                envelope.style.transform = 'scale(1) rotate(0deg)';
+            }
+        });
+    </script>
+</body>
+</html>
